@@ -29,13 +29,13 @@ export function handleApiError(err: unknown) {
     return NextResponse.json({ error: err.message }, { status: err.status });
   }
   if (err instanceof ZodError) {
-    const first = err.errors[0];
+    const first = err.issues[0];
     return NextResponse.json(
       {
         error: first
-          ? `${first.path.join(".")}: ${first.message}`
+          ? `${first.path.map(String).join(".")}: ${first.message}`
           : "Dados inválidos.",
-        details: err.errors,
+        details: err.issues,
       },
       { status: 400 }
     );

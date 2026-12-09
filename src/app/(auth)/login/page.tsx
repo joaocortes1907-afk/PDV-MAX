@@ -100,12 +100,15 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-          <p className="font-semibold text-slate-700">Credenciais de Seed:</p>
-          <p>Admin: admin@loja.com / admin123 (PIN 1234)</p>
-          <p>Gerente: gerente@loja.com / gerente123 (PIN 5678)</p>
-          <p>Caixa: caixa@loja.com / caixa123</p>
-        </div>
+        {(process.env.NODE_ENV !== "production" ||
+          process.env.NEXT_PUBLIC_DEMO_MODE === "true") && (
+          <div className="mt-6 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
+            <p className="font-semibold text-slate-700">Credenciais de demonstração:</p>
+            <p>Admin: admin@loja.com / admin123 (PIN 1234)</p>
+            <p>Gerente: gerente@loja.com / gerente123 (PIN 5678)</p>
+            <p>Caixa: caixa@loja.com / caixa123</p>
+          </div>
+        )}
       </div>
     </main>
   );

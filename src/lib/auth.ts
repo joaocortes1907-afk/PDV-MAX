@@ -11,10 +11,18 @@ export interface SessionUser {
   perfil: UserRole;
 }
 
+const DEV_FALLBACK_SECRET = "dev-only-insecure-jwt-secret-do-not-use-in-production";
+
 function getSecretKey(): Uint8Array {
-  const secret =
-    process.env.JWT_SECRET ||
-    "dev-loja-roupas-pdv-jwt-secret-key-2026-change-in-prod";
+  const secret = process.env.JWT_SECRET;
+  if (!secret || secret.length < 32) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error(
+        "JWT_SECRET ausente ou muito curto (mín. 32 caracteres). Configure-o no arquivo .env."
+      );
+    }
+    return new TextEncoder().encode(DEV_FALLBACK_SECRET);
+  }
   return new TextEncoder().encode(secret);
 }
 

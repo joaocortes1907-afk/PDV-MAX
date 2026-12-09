@@ -1,0 +1,6 @@
+# Normaliza finais de linha no repositório
+* text=auto eol=lf
+
+# Scripts Windows precisam de CRLF para labels/goto funcionarem
+*.bat text eol=crlf
+*.cmd text eol=crlf

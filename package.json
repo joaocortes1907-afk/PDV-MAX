@@ -1,7 +1,12 @@
 {
-  "name": "loja-roupas-pdv",
+  "name": "pdv-max",
   "version": "1.0.0",
   "private": true,
+  "description": "PDV MAX - Sistema de Frente de Caixa (PDV) e Gestao Comercial com MySQL 8.0+ e modo offline",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -16,7 +21,7 @@
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.4.7",
-    "drizzle-orm": "^0.38.4",
+    "drizzle-orm": "^0.45.4",
     "jose": "^5.9.6",
     "jsbarcode": "^3.11.6",
     "lucide-react": "^0.469.0",
@@ -24,7 +29,7 @@
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "zod": "^3.24.1"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.0.0",
@@ -32,10 +37,14 @@
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.2",
-    "drizzle-kit": "^0.30.3",
+    "drizzle-kit": "^0.31.11",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "vite": "^7.3.1",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.34"
   }
 }

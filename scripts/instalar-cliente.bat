@@ -9,7 +9,7 @@ echo ==================================================
 
 if not exist ".env" (
   copy ".env.example" ".env" >nul
-  powershell -NoProfile -Command "$bytes = New-Object byte[] 32; [System.Security.Cryptography.RandomNumberGenerator]::Fill($bytes); $secret = -join ($bytes | ForEach-Object { $_.ToString('x2') }); $content = Get-Content '.env' -Raw; $content = $content -replace 'JWT_SECRET=\"[^\"]*\"', ('JWT_SECRET=\"' + $secret + '\"'); Set-Content '.env' $content -NoNewline"
+  powershell -NoProfile -Command "$bytes = New-Object byte[] 32; $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create(); $rng.GetBytes($bytes); $rng.Dispose(); $secret = -join ($bytes | ForEach-Object { $_.ToString('x2') }); $content = Get-Content '.env' -Raw; $content = $content -replace 'JWT_SECRET=\"[^\"]*\"', ('JWT_SECRET=\"' + $secret + '\"'); Set-Content '.env' $content -NoNewline"
   echo [OK] Arquivo .env criado com chave JWT_SECRET exclusiva desta loja.
 )
 

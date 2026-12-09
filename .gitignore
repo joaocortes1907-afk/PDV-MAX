@@ -1,0 +1,19 @@
+# Dependências e builds
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Variáveis de ambiente e segredos (nunca subir .env real)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Logs e arquivos de sistema
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+{
+  "name": "PDV MAX — Frente de Caixa e Gestão",
+  "short_name": "PDV MAX",
+  "description": "Sistema de Frente de Caixa (PDV) com contingência offline e gestão para lojas de varejo.",
+  "start_url": "/pdv",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#4f46e5",
+  "lang": "pt-BR"
+}
